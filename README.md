@@ -1,21 +1,22 @@
 # The Cat Clearly Did Not Knock Over That Mug
 
 [![make.fun](https://make.fun/badge/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22.svg)](https://make.fun/bounty/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22)
-[![rank](https://make.fun/badge/rank/WuYuanJie-211/cat-mug-20261224.svg)](https://make.fun/bounty/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22)
-[![reward](https://make.fun/badge/reward/WuYuanJie-211/cat-mug-20261224.svg)](https://make.fun/bounty/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22)
+[![rank](https://make.fun/badge/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22/WuYuanJie-211/cat-mug-20261224/rank.svg)](https://make.fun/bounty/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22)
+[![reward](https://make.fun/badge/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22/WuYuanJie-211/cat-mug-20261224/reward.svg)](https://make.fun/bounty/u-bryanphan-the-cat-clearly-did-not-knock-over-that-f5637f22)
 
-An orange tabby sits bolt upright on the kitchen table, eyes enormous,
-one paw raised in a frozen "who, me?" — beside a teal mug lying on its
-side, coffee still pouring into a glossy puddle. A trail of wet coffee
-paw prints leads from the puddle straight to the cat, and there is a
-single coffee droplet on the raised paw — and another on a whisker tip.
-The spoon has been knocked aside, the saucer sits abandoned under the
+An orange tabby sits primly on the kitchen table, both front paws
+planted neatly side by side, head tilted, enormous eyes glancing up
+and away — the picture of innocence. Beside it a teal mug lies on its
+side, coffee still pouring into a glossy puddle on the pale tabletop.
+A trail of bold wet coffee paw prints leads from the puddle straight
+to the cat, and the mug-side paw is dipped in coffee to the toes. The
+spoon has been knocked aside, the saucer sits abandoned under the
 spill, and steam is still curling off the coffee. The cat has no comment.
 
 The joke is staged to read at thumbnail size: one huge cat, one huge
 toppled mug, one huge puddle, high contrast, no caption. Everything
-else — the sunny window, the shelf of jars, the hanging plant — is just
-the warm kitchen the crime did not happen in.
+else — the muted window, the shelf of jars, the hanging plant — is just
+the quiet kitchen the crime did not happen in.
 
 ## How it works
 

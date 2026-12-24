@@ -28,25 +28,28 @@ def C(hexstr):
 
 
 # ---------------------------------------------------------------- palette
-WALL_TOP = C("#f7d9a8")
-WALL_BOT = C("#f2b880")
-TABLE_TOP = C("#b97a45")
-TABLE_BOT = C("#8a5527")
-TABLE_LINE = C("#7c4a20")
-SKY = C("#aee2f5")
-SKY_DEEP = C("#7cc7ec")
-SUN = C("#ffd94d")
-HILL = C("#8fd07a")
-FRAME = C("#fff6e8")
-FRAME_EDGE = C("#c98d54")
-SHELF = C("#9c6535")
-LEAF = C("#4d9e57")
-LEAF_DARK = C("#35703f")
-POT = C("#d96c4a")
-JAR_A = C("#7fb8c9")
-JAR_B = C("#e8a2b4")
-JAR_C = C("#f2d06b")
-SHADOW = C("#9a6530")
+# Cool, pale wall so the orange cat separates; pale cream tabletop so the
+# dark coffee, paw prints and teal mug pop.  Background props are muted.
+WALL_TOP = C("#e3efe9")
+WALL_BOT = C("#c9ddd2")
+WALL_DOT = C("#ffffff")
+TABLE_TOP = C("#f6ead0")
+TABLE_BOT = C("#ecd9ae")
+TABLE_LINE = C("#cdb083")
+SKY = C("#cfe6ee")
+SKY_DEEP = C("#aecfdc")
+SUN = C("#f4dc9a")
+HILL = C("#bcd8ae")
+FRAME = C("#fffaf0")
+FRAME_EDGE = C("#b3a58c")
+SHELF = C("#b09a7a")
+LEAF = C("#8fb894")
+LEAF_DARK = C("#729c7c")
+POT = C("#d9a184")
+JAR_A = C("#b9d2d8")
+JAR_B = C("#e6c3cb")
+JAR_C = C("#ecdcab")
+SHADOW = C("#d9c096")
 CAT = C("#f59a3c")
 CAT_DARK = C("#d97a1f")
 CAT_STRIPE = C("#c46414")
@@ -263,51 +266,70 @@ def write_png(path, rgb, width, height):
 
 # ------------------------------------------------------------------- scene
 def paint_room(cv):
-    cv.vgrad(0, 730, WALL_TOP, WALL_BOT)
-    cv.vgrad(730, 1024, TABLE_TOP, TABLE_BOT)
+    cv.vgrad(0, 706, WALL_TOP, WALL_BOT)
+    cv.vgrad(706, 1024, TABLE_TOP, TABLE_BOT)
+    # faint wallpaper dots: kitchen density without competing with the cat
+    for gy in range(36, 700, 72):
+        offset = 36 if (gy // 72) % 2 else 0
+        for gx in range(36 + offset, 1024, 72):
+            cv.disc(gx, gy, 7, WALL_DOT, alpha=0.35)
+    # pale backsplash tile band along the wall/table junction
+    cv.rect(0, 622, 1024, 706, C("#edf2ea"))
+    for tx in range(0, 1025, 86):
+        cv.line(tx, 622, tx, 706, 4, WALL_BOT, alpha=0.8)
+    cv.line(0, 664, 1024, 664, 4, WALL_BOT, alpha=0.8)
     # tabletop plank seams converging slightly toward the viewer
     for x_top, x_bot in ((90, 10), (330, 300), (570, 590), (810, 880)):
-        cv.line(x_top, 732, x_bot, 1024, 5, TABLE_LINE, alpha=0.55)
-    cv.rect(0, 724, 1024, 736, TABLE_LINE)
+        cv.line(x_top, 708, x_bot, 1024, 5, TABLE_LINE, alpha=0.6)
+    cv.rect(0, 700, 1024, 712, TABLE_LINE)
 
-    # window, upper right: daylight, sun, hills (clipped to the glass)
-    cv.rrect(688, 58, 972, 404, 18, FRAME_EDGE)
-    cv.rrect(704, 74, 956, 388, 12, SKY)
-    cv.clip = (704 * SS, 74 * SS, 956 * SS - 1, 388 * SS - 1)
-    cv.ellipse(830, 250, 200, 120, SKY_DEEP, alpha=0.4)
-    cv.disc(890, 138, 40, SUN)
-    cv.ellipse(772, 402, 180, 84, HILL)
-    cv.ellipse(936, 414, 160, 92, LEAF)
-    cv.disc(762, 128, 26, FRAME)
-    cv.disc(796, 118, 32, FRAME)
-    cv.disc(828, 130, 24, FRAME)
+    # window, upper right: muted daylight, sun, hills (clipped to glass)
+    cv.rrect(714, 62, 954, 368, 16, FRAME_EDGE)
+    cv.rrect(728, 76, 940, 354, 10, SKY)
+    cv.clip = (728 * SS, 76 * SS, 940 * SS - 1, 354 * SS - 1)
+    cv.ellipse(834, 230, 170, 105, SKY_DEEP, alpha=0.45)
+    cv.disc(884, 132, 33, SUN)
+    cv.ellipse(782, 368, 150, 72, HILL)
+    cv.ellipse(922, 378, 135, 80, LEAF)
+    cv.disc(772, 124, 22, FRAME)
+    cv.disc(802, 115, 27, FRAME)
+    cv.disc(830, 126, 20, FRAME)
     cv.clip = None
-    cv.rect(824, 74, 840, 388, FRAME)
-    cv.rect(704, 222, 956, 238, FRAME)
-    cv.rrect(672, 396, 988, 424, 10, FRAME)
+    cv.rect(826, 76, 840, 354, FRAME)
+    cv.rect(728, 206, 940, 220, FRAME)
+    cv.rrect(700, 360, 968, 384, 9, FRAME)
 
-    # shelf with jars, upper left
-    cv.rect(46, 196, 308, 214, SHELF)
-    cv.rrect(66, 118, 128, 196, 10, JAR_A)
-    cv.rect(66, 140, 128, 152, FRAME, )
-    cv.rrect(142, 96, 212, 196, 10, JAR_B)
-    cv.rect(142, 124, 212, 138, FRAME)
-    cv.rrect(226, 128, 288, 196, 10, JAR_C)
-    cv.rect(226, 148, 288, 160, FRAME)
+    # shelf with jars, upper left (pale, low visual weight)
+    cv.rect(48, 190, 288, 206, SHELF)
+    cv.rrect(66, 120, 122, 190, 9, JAR_A)
+    cv.rect(66, 140, 122, 151, FRAME)
+    cv.rrect(136, 102, 200, 190, 9, JAR_B)
+    cv.rect(136, 126, 200, 139, FRAME)
+    cv.rrect(214, 128, 272, 190, 9, JAR_C)
+    cv.rect(214, 147, 272, 158, FRAME)
 
-    # hanging plant between the shelf and the window
-    cv.line(612, 0, 612, 52, 5, SHELF)
-    for dx, dy, r in ((-36, 66, 30), (0, 48, 38), (36, 66, 30),
-                      (-20, 92, 26), (22, 94, 26)):
-        cv.disc(612 + dx, dy, r, LEAF)
-    cv.disc(594, 84, 17, LEAF_DARK)
-    cv.disc(632, 88, 15, LEAF_DARK)
-    cv.polygon([(572, 96), (652, 96), (638, 156), (586, 156)], POT)
-    cv.rect(566, 88, 658, 104, C("#c25736"))
+    # small framed picture on the wall right of the cat, kept muted
+    cv.rrect(716, 416, 852, 528, 8, FRAME_EDGE)
+    cv.rrect(728, 428, 840, 516, 6, SKY)
+    cv.clip = (728 * SS, 428 * SS, 840 * SS - 1, 516 * SS - 1)
+    cv.disc(812, 456, 16, SUN)
+    cv.ellipse(772, 522, 58, 28, HILL)
+    cv.ellipse(824, 526, 44, 24, LEAF)
+    cv.clip = None
 
-    # soft contact shadows on the table
-    cv.ellipse(392, 922, 268, 46, SHADOW, alpha=0.55)
-    cv.ellipse(770, 908, 230, 42, SHADOW, alpha=0.5)
+    # hanging plant between the picture and the window
+    cv.line(596, 0, 596, 46, 5, SHELF)
+    for dx, dy, r in ((-30, 58, 25), (0, 42, 32), (30, 58, 25),
+                      (-17, 80, 21), (19, 82, 21)):
+        cv.disc(596 + dx, dy, r, LEAF)
+    cv.disc(581, 73, 14, LEAF_DARK)
+    cv.disc(613, 76, 13, LEAF_DARK)
+    cv.polygon([(563, 84), (629, 84), (618, 136), (574, 136)], POT)
+    cv.rect(558, 77, 634, 91, C("#c98f6f"))
+
+    # soft contact shadows on the pale table
+    cv.ellipse(362, 912, 252, 42, SHADOW, alpha=0.55)
+    cv.ellipse(768, 884, 215, 38, SHADOW, alpha=0.5)
 
 
 def paint_cat(cv):
@@ -322,18 +344,11 @@ def paint_cat(cv):
         cv.line(178, yy, 238, yy + 22, 16, CAT_STRIPE)
         cv.line(606, yy, 546, yy + 22, 16, CAT_STRIPE)
 
-    # planted front leg + prim paw (viewer left), outlined against belly
-    cv.line(318, 720, 306, 876, 92, CAT_DARK)
-    cv.line(318, 720, 306, 876, 80, CAT)
-    cv.ellipse(302, 896, 62, 34, CREAM)
-    for dx in (-30, 0, 30):
-        cv.line(302 + dx, 878, 302 + dx, 902, 6, CAT_STRIPE)
-
-    # ears (behind head)
-    cv.polygon([(222, 300), (252, 118), (372, 210)], CAT)
-    cv.polygon([(562, 300), (532, 118), (412, 210)], CAT)
-    cv.polygon([(258, 272), (276, 164), (344, 222)], PINK)
-    cv.polygon([(526, 272), (508, 164), (440, 222)], PINK)
+    # ears (behind head); uneven heights give the head its slight tilt
+    cv.polygon([(222, 300), (250, 110), (372, 208)], CAT)
+    cv.polygon([(562, 290), (542, 130), (412, 202)], CAT)
+    cv.polygon([(258, 270), (274, 160), (344, 220)], PINK)
+    cv.polygon([(528, 264), (514, 172), (442, 216)], PINK)
 
     # head, tilted very slightly by offsetting the features
     cv.ellipse(392, 368, 216, 192, CAT)
@@ -347,134 +362,138 @@ def paint_cat(cv):
         cv.line(196, yy, 262, yy + 10, 13, CAT_STRIPE)
         cv.line(588, yy, 522, yy + 10, 13, CAT_STRIPE)
 
-    # muzzle
-    cv.ellipse(348, 478, 58, 42, CREAM)
-    cv.ellipse(436, 478, 58, 42, CREAM)
+    # muzzle, nudged with the head tilt
+    cv.ellipse(342, 482, 58, 42, CREAM)
+    cv.ellipse(430, 474, 58, 42, CREAM)
 
-    # enormous innocent eyes, staring straight at the viewer
-    for ex in (306, 478):
-        cv.ellipse(ex, 366, 62, 74, EYE_WHITE)
-        cv.disc(ex, 376, 40, IRIS)
-        cv.disc(ex, 376, 21, PUPIL)
-        cv.disc(ex - 14, 356, 11, EYE_WHITE)
-        cv.disc(ex + 15, 392, 6, EYE_WHITE)
-        # upper lid line, raised in surprise
-        cv.arc(ex, 360, 64, 76, math.radians(195), math.radians(345),
+    # Enormous wide eyes, but the pupils glance up and away to the
+    # upper-left, away from the mug: performed innocence, not a stare.
+    for ex, ey in ((304, 362), (476, 350)):
+        cv.ellipse(ex, ey, 62, 74, EYE_WHITE)
+        cv.disc(ex - 18, ey - 20, 39, IRIS)
+        cv.disc(ex - 19, ey - 21, 21, PUPIL)
+        cv.disc(ex - 32, ey - 38, 11, EYE_WHITE)
+        cv.disc(ex - 4, ey - 6, 6, EYE_WHITE)
+        # upper lid line, raised
+        cv.arc(ex, ey - 6, 64, 76, math.radians(195), math.radians(345),
                9, CAT_STRIPE)
-    # raised brows
-    cv.arc(306, 282, 52, 30, math.radians(200), math.radians(340),
+    # brows raised high in innocence
+    cv.arc(304, 274, 52, 30, math.radians(200), math.radians(340),
            11, CAT_STRIPE)
-    cv.arc(478, 282, 52, 30, math.radians(200), math.radians(340),
+    cv.arc(476, 262, 52, 30, math.radians(200), math.radians(340),
            11, CAT_STRIPE)
 
-    # tiny nose and mouth
-    cv.polygon([(374, 452), (410, 452), (392, 474)], NOSE)
-    cv.arc(374, 478, 19, 15, math.radians(15), math.radians(165),
-           7, MOUTH)
-    cv.arc(410, 478, 19, 15, math.radians(15), math.radians(165),
-           7, MOUTH)
+    # tiny nose and tiny mouth
+    cv.polygon([(368, 454), (402, 450), (386, 472)], NOSE)
+    cv.arc(371, 479, 15, 11, math.radians(15), math.radians(165),
+           6, MOUTH)
+    cv.arc(401, 477, 15, 11, math.radians(15), math.radians(165),
+           6, MOUTH)
 
     # whiskers
-    for sx, sy, ex, ey in ((300, 462, 150, 430), (298, 486, 152, 492),
-                           (302, 508, 176, 548), (484, 462, 634, 430),
-                           (486, 486, 632, 492), (482, 508, 608, 548)):
+    for sx, sy, ex, ey in ((296, 466, 148, 432), (294, 490, 150, 494),
+                           (298, 512, 174, 550), (478, 456, 628, 422),
+                           (480, 480, 626, 484), (476, 502, 602, 540)):
         cv.line(sx, sy, ex, ey, 6, WHISKER)
 
-    # raised "who, me?" arm, drawn over the body so it reads as one limb
-    cv.line(540, 660, 618, 500, 88, CAT_DARK)
-    cv.line(540, 660, 618, 500, 76, CAT)
-    cv.line(560, 596, 606, 578, 13, CAT_STRIPE)
-    cv.line(578, 548, 622, 532, 13, CAT_STRIPE)
-    # raised paw with toe beans, frozen beside the face
-    cv.ellipse(628, 436, 58, 70, CAT_DARK)
-    cv.ellipse(628, 436, 52, 64, CREAM)
-    cv.ellipse(628, 462, 27, 21, PINK)
-    for dx, dy in ((-32, -30), (-11, -42), (11, -42), (32, -30)):
-        cv.ellipse(628 + dx, 436 + dy, 11, 14, PINK)
-    # the tell: one coffee droplet on the raised paw
-    cv.disc(614, 456, 11, COFFEE)
-    cv.disc(610, 452, 4, COFFEE_GLOSS)
-    # ...and one on a whisker tip
-    cv.disc(152, 430, 8, COFFEE)
-
-    # tail tip wrapped in front of the feet, striped
-    cv.arc(392, 856, 240, 84, math.radians(18), math.radians(162),
-           50, CAT)
-    for ang in (45, 75, 105, 135):
+    # tail wrapped neatly in front of the body, striped; the front
+    # paws are planted over it, side by side, prim and symmetrical.
+    cv.arc(392, 838, 232, 72, math.radians(18), math.radians(162),
+           46, CAT)
+    for ang in (38, 68, 98, 128):
         a = math.radians(ang)
-        x = 392 + 240 * math.cos(a)
-        y = 856 + 84 * math.sin(a)
-        cv.line(x, y - 20, x, y + 20, 14, CAT_STRIPE)
+        x = 392 + 232 * math.cos(a)
+        y = 838 + 72 * math.sin(a)
+        cv.line(x, y - 18, x, y + 18, 13, CAT_STRIPE)
+
+    # BOTH front legs planted neatly in front, outlined against the
+    # cream belly so the prim pose reads at thumbnail size.
+    for lx in (336, 448):
+        cv.line(lx, 698, lx, 862, 88, CAT_DARK)
+        cv.line(lx, 698, lx, 862, 76, CAT)
+        cv.ellipse(lx - 4, 888, 60, 35, CAT_DARK)
+        cv.ellipse(lx - 4, 888, 55, 31, CREAM)
+        for dx in (-28, 0, 28):
+            cv.line(lx - 4 + dx, 868, lx - 4 + dx, 892, 6, CAT_STRIPE)
+    # The tell, big enough for a thumbnail: the mug-side paw is dipped
+    # in coffee to the toes, dark against the cream paw and pale table.
+    # The other paw stays spotless.
+    cv.ellipse(444, 906, 50, 16, COFFEE)
+    cv.ellipse(444, 893, 29, 10, COFFEE)
+    cv.ellipse(426, 902, 12, 5, COFFEE_GLOSS, alpha=0.85)
 
 
 def paint_mug_and_spill(cv):
     # saucer the mug escaped from, peeking out behind the puddle
-    cv.ellipse(866, 894, 146, 32, SAUCER)
-    cv.ellipse(866, 890, 100, 20, MUG_LIGHT)
+    cv.ellipse(822, 862, 132, 27, SAUCER)
+    cv.ellipse(822, 859, 72, 13, SKY)
 
-    # handle loop sticking up from the toppled mug
-    cv.arc(836, 698, 76, 70, math.radians(180), math.radians(360),
-           34, MUG_DARK)
-    cv.arc(836, 698, 76, 70, math.radians(185), math.radians(355),
-           20, MUG)
+    # Handle: a modest loop on the top side of the tipped mug, drawn
+    # before the body so both ends bury into the flank and attach.
+    cv.arc(798, 714, 54, 46, math.radians(180), math.radians(360),
+           30, MUG_DARK)
+    cv.arc(798, 714, 54, 46, math.radians(185), math.radians(355),
+           17, MUG)
 
-    # mug body on its side: opening to the left, base to the right
-    cv.polygon([(684, 710), (928, 728), (928, 882), (684, 900)], MUG)
-    cv.polygon([(684, 710), (928, 728), (928, 784), (684, 770)], MUG_LIGHT)
-    cv.ellipse(928, 805, 38, 76, MUG_DARK)          # base cap
-    cv.ellipse(928, 805, 24, 56, MUG)
+    # Mug body on its side, pulled back into frame with margin on the
+    # right: opening to the left, base to the right.
+    cv.polygon([(648, 692), (888, 706), (888, 848), (648, 862)], MUG)
+    cv.polygon([(648, 692), (888, 706), (888, 756), (648, 746)],
+               MUG_LIGHT)
+    cv.ellipse(888, 777, 34, 70, MUG_DARK)          # base cap
+    cv.ellipse(888, 777, 21, 52, MUG)
     # simple paw motif on the mug flank
-    cv.ellipse(812, 822, 29, 23, FRAME)
-    for dx, dy in ((-35, -29), (-12, -41), (12, -41), (35, -29)):
-        cv.ellipse(812 + dx, 822 + dy, 11, 15, FRAME)
+    cv.ellipse(782, 798, 27, 21, FRAME)
+    for dx, dy in ((-33, -27), (-11, -38), (11, -38), (33, -27)):
+        cv.ellipse(782 + dx, 798 + dy, 10, 14, FRAME)
     # opening rim + the coffee still inside
-    cv.ellipse(684, 805, 57, 95, MUG_DARK)
-    cv.ellipse(684, 805, 43, 79, FRAME)
-    cv.ellipse(690, 810, 35, 67, COFFEE)
-    cv.ellipse(682, 778, 15, 29, COFFEE_LIGHT)
+    cv.ellipse(648, 777, 52, 85, MUG_DARK)
+    cv.ellipse(648, 777, 39, 70, FRAME)
+    cv.ellipse(654, 782, 32, 59, COFFEE)
+    cv.ellipse(646, 752, 14, 26, COFFEE_LIGHT)
 
     # coffee pouring out of the mouth, down to the table
-    cv.bezier((656, 852), (612, 886), (602, 918), (618, 948),
-              34, COFFEE)
-    cv.bezier((648, 858), (618, 890), (612, 916), (624, 940),
-              12, COFFEE_LIGHT)
+    cv.bezier((622, 826), (588, 856), (582, 884), (600, 908),
+              32, COFFEE)
+    cv.bezier((615, 832), (592, 860), (588, 884), (602, 902),
+              11, COFFEE_LIGHT)
 
-    # the great glossy puddle spreading toward the bottom edge
-    for cx, cy, rx, ry in ((760, 958, 262, 60), (644, 938, 104, 40),
-                           (908, 936, 150, 44), (800, 992, 240, 42)):
+    # The whole glossy puddle inside the frame, clear of every edge,
+    # with the cat sitting primly just outside it.
+    for cx, cy, rx, ry in ((770, 928, 212, 50), (648, 904, 96, 36),
+                           (882, 904, 102, 34)):
         cv.ellipse(cx, cy, rx, ry, COFFEE)
-    cv.arc(736, 954, 204, 36, math.radians(160), math.radians(320),
-           10, COFFEE_GLOSS, alpha=0.8)
-    cv.arc(884, 938, 84, 19, math.radians(170), math.radians(330),
-           8, COFFEE_GLOSS, alpha=0.8)
-    cv.ellipse(648, 948, 42, 10, COFFEE_LIGHT, alpha=0.7)
+    cv.arc(748, 924, 168, 32, math.radians(160), math.radians(320),
+           10, COFFEE_GLOSS, alpha=0.85)
+    cv.arc(878, 906, 72, 17, math.radians(170), math.radians(330),
+           8, COFFEE_GLOSS, alpha=0.85)
+    cv.ellipse(646, 912, 38, 9, COFFEE_LIGHT, alpha=0.7)
 
-    # splash droplets
-    for cx, cy, r in ((556, 900, 12), (590, 868, 9), (986, 890, 11),
-                      (1004, 934, 9), (532, 952, 10), (700, 892, 8)):
+    # a few bold splash droplets only, inside the frame
+    for cx, cy, r in ((566, 876, 12), (958, 862, 11), (676, 874, 10)):
         cv.disc(cx, cy, r, COFFEE)
 
-    # one soft steam curl rising from the mug mouth
-    cv.bezier((668, 726), (640, 678), (694, 646), (668, 592),
-              10, STEAM, alpha=0.45)
-    cv.bezier((760, 700), (736, 658), (782, 630), (760, 584),
-              8, STEAM, alpha=0.32)
+    # soft steam curls rising from the mug mouth
+    cv.bezier((634, 700), (610, 656), (660, 626), (638, 576),
+              10, STEAM, alpha=0.5)
+    cv.bezier((700, 682), (680, 644), (720, 618), (702, 574),
+              8, STEAM, alpha=0.35)
 
     # spoon knocked aside, clear of the puddle
-    cv.line(150, 968, 252, 922, 13, STEEL_DARK)
-    cv.ellipse(138, 972, 34, 20, STEEL, rot=math.radians(24))
-    cv.ellipse(138, 972, 22, 12, STEEL_DARK, rot=math.radians(24))
+    cv.line(146, 956, 244, 912, 13, STEEL_DARK)
+    cv.ellipse(134, 960, 33, 19, STEEL, rot=math.radians(24))
+    cv.ellipse(134, 960, 21, 11, STEEL_DARK, rot=math.radians(24))
 
 
 def paint_paw_prints(cv):
-    """Wet coffee paw prints: puddle -> cat.  The evidence trail."""
-    prints = ((482, 926, 1.0, -16), (424, 962, 0.92, 10),
-              (356, 976, 0.85, -8))
+    """Bold wet coffee paw prints: puddle -> dipped paw.  Evidence."""
+    prints = ((524, 944, 1.12, -14), (468, 964, 1.05, 9),
+              (410, 980, 0.98, -7))
     for cx, cy, s, tilt in prints:
-        cv.ellipse(cx, cy, 21 * s, 16 * s, COFFEE,
+        cv.ellipse(cx, cy, 26 * s, 19 * s, COFFEE,
                    rot=math.radians(tilt))
-        for dx, dy in ((-24, -16), (-8, -24), (9, -24), (25, -15)):
-            cv.ellipse(cx + dx * s, cy + dy * s, 8 * s, 10 * s, COFFEE)
+        for dx, dy in ((-30, -19), (-10, -29), (11, -29), (31, -18)):
+            cv.ellipse(cx + dx * s, cy + dy * s, 10 * s, 13 * s, COFFEE)
 
 
 def render():
